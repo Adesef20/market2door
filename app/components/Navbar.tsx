@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { HiBars3, HiXMark } from "react-icons/hi2";
 
@@ -23,11 +24,19 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={closeMenu}
-            className="text-2xl font-extrabold tracking-tight text-[#166534]"
+            className="relative block w-47.5 shrink-0 sm:w-57.5 md:w-65"
           >
-            MARKET
-            <span className="text-[#D4A72C]">2</span>
-            DOOR
+               <Image
+              src="/elate-market2door-navbar-logo.jpg"
+              alt="Elate Market2Door - Shop Local, We Deliver"
+              width={1390}
+              height={370}
+              priority
+              className="h-auto w-full object-contain"
+            />
+
+
+           
           </Link>
 
           {/* Desktop Navigation */}

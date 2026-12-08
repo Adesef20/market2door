@@ -137,7 +137,7 @@ export default function Home() {
                         </p>
 
                         <p className="mt-1 font-bold text-[#1F2933]">
-                          Igbona Market
+                          Markets, Shop, Offices, and Every Nuke and Cranny of Osogbo and It&apos;s Environs
                         </p>
 
                         <p className="mt-1 text-sm text-[#647067]">
@@ -189,6 +189,7 @@ export default function Home() {
       {/* =========================
           HOW IT WORKS
       ========================= */}
+
       <section className="bg-[#F8FAF8] py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
 
@@ -277,6 +278,7 @@ export default function Home() {
       {/* =========================
           FOR BUSINESSES
       ========================= */}
+
       <section className="bg-white py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:px-10">
 

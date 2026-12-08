@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -62,12 +63,19 @@ export async function POST(request: Request) {
       access_code: data.data.access_code,
       reference: data.data.reference,
     });
+
   } catch (error) {
-    console.error("Payment initialization error:", error);
+    console.error("PAYSTACK SERVER ERROR:", {
+      message: error instanceof Error ? error.message : String(error),
+      name: error instanceof Error ? error.name : "Unknown",
+      stack: error instanceof Error ? error.stack : undefined,
+    });
 
     return NextResponse.json(
-      { error: "Something went wrong while starting payment." },
+      {
+        error: "Something went wrong while starting payment.",
+      },
       { status: 500 }
     );
   }
-}       
+}

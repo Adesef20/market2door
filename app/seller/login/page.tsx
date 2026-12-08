@@ -41,23 +41,41 @@ export default function SellerLoginPage() {
         setErrorMessage("Unable to login. Please try again.");
         return;
       }
+      console.log("AUTHENTICATED SELLER:", {
+      id: authData.user.id,
+     email: authData.user.email,
+     });
 
       // 2. Find the seller profile
-      const { data: seller, error: sellerError } = await supabase
-        .from("sellers")
-        .select("*")
-        .eq("user_id", authData.user.id)
-        .single();
+     // 2. Find the seller profile
 
-      if (sellerError) {
-        console.error("Seller lookup error:", sellerError);
+console.log("========== SELLER LOGIN DEBUG ==========");
+console.log("CURRENT AUTH USER ID:", authData.user.id);
+console.log("CURRENT AUTH USER EMAIL:", authData.user.email);
 
-        setErrorMessage(
-          "Your account was found, but your seller profile could not be found."
-        );
+const { data: seller, error: sellerError } = await supabase
+  .from("sellers")
+  .select("*")
+  .eq("id", authData.user.id)
+  .single();
 
-        return;
-      }
+if (sellerError) {
+  console.error("SELLER LOOKUP ERROR:", {
+    message: sellerError.message,
+    code: sellerError.code,
+    details: sellerError.details,
+    hint: sellerError.hint,
+  });
+
+  setErrorMessage(
+    `Seller lookup failed: ${sellerError.message} (${sellerError.code})`
+  );
+
+  return;
+}
+
+console.log("SELLER PROFILE FOUND:", seller);
+
 
       // 3. Check payment status
       if (seller.payment_status !== "paid") {

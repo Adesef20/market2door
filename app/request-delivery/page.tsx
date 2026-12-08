@@ -494,7 +494,8 @@ export default function RequestDeliveryPage() {
                     </p>
 
                     <p className="text-sm font-semibold text-[#1F2933]">
-                      +234 7039406230
+                      +234 7039406230 <br />
+                      +234 8067129577
                     </p>
                   </div>
                 </div>

@@ -5,9 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   
   HiClipboardDocumentList,
- 
   HiArrowRightOnRectangle,
-  
   HiCurrencyYen,
   HiClock,
   HiCheckCircle,
@@ -21,37 +19,56 @@ export default function SellerDashboardPage() {
   const [businessName, setBusinessName] = useState("Your Business");
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const getSeller = async () => {
+  
+useEffect(() => {
+  const getSeller = async () => {
+    try {
       const {
         data: { user },
+        error: authError,
       } = await supabase.auth.getUser();
 
-      if (!user) {
-        router.push("/seller/login");
+      if (authError || !user) {
+        router.replace("/seller/login");
         return;
       }
 
       const { data, error } = await supabase
         .from("sellers")
         .select("full_name, business_name, payment_status")
-        .eq("user_id", user.id)
+        .eq("id", user.id)
         .single();
 
       if (error) {
-        console.error("Seller profile error:", error);
+        console.error("Seller profile error:", {
+          message: error.message,
+          code: error.code,
+          details: error.details,
+          hint: error.hint,
+        });
+
+        router.replace("/seller/login");
+        return;
       }
 
-      if (data) {
-        setSellerName(data.full_name || "Seller");
-        setBusinessName(data.business_name || "Your Business");
+      if (data.payment_status !== "paid") {
+        router.replace("/seller/payment");
+        return;
       }
 
+      setSellerName(data.full_name || "Seller");
+      setBusinessName(data.business_name || "Your Business");
+    } catch (error) {
+      console.error("Dashboard error:", error);
+      router.replace("/seller/login");
+    } finally {
       setLoading(false);
-    };
+    }
+  };
 
-    getSeller();
-  }, [router]);
+  getSeller();
+}, [router]);
+
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -78,12 +95,6 @@ export default function SellerDashboardPage() {
       {/* TOP NAVIGATION */}
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
-
-          <div>
-           
-
-            
-          </div>
 
           <button
             onClick={handleLogout}
